@@ -4,6 +4,7 @@ import { requestWidgetUpdate } from 'react-native-android-widget';
 import { Session, Settings } from '../lib/types';
 import { dailyStatus } from '../lib/daily';
 import { kmByDay, streak, totals, weekSessions } from '../lib/calc';
+import { cheer, journey, kmTxt } from '../lib/journey';
 import { dayOfWeek, todayISO } from '../lib/dates';
 import { TreadmillWidget, WidgetData } from './TreadmillWidget';
 
@@ -12,6 +13,7 @@ export const WIDGET_NAME = 'Treadmill';
 export function widgetData(sessions: Session[], settings: Settings): WidgetData {
   const today = todayISO();
   const d = dailyStatus(sessions, settings, today);
+  const j = journey(sessions, settings, today);
   return {
     todayKm: d.todayKm,
     weekKm: d.weekKm,
@@ -24,6 +26,9 @@ export function widgetData(sessions: Session[], settings: Settings): WidgetData 
     days: kmByDay(sessions, today),
     dayIndex: dayOfWeek(today),
     streak: streak(sessions),
+    trip: j.done ? cheer(j).title : `${j.next.name}, a ${kmTxt(j.toNext)} km`,
+    tripPct: j.done ? 1 : j.legProgress,
+    tripFrom: `${kmTxt(j.km)} km desde Hobbiton`,
     weekMinutes: totals(weekSessions(sessions, today), settings).minutes,
   };
 }

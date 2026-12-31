@@ -39,7 +39,7 @@ const TOOL = {
 
 function systemPrompt() {
   const today = todayISO();
-  return `Eres el asistente de la app Treadmill Urbis. El usuario dicta por voz, en español coloquial, lo que ha caminado en su cinta (km/h y km).
+  return `Eres el asistente de la app LOTReadmill. El usuario dicta por voz, en español coloquial, lo que ha caminado en su cinta (km/h y km).
 Hoy es ${DAY_NAMES[dayOfWeek(today)]} ${today} y son las ${nowTime()}. Ayer fue ${addDays(today, -1)}.
 Reglas:
 - Si describe varios tramos distintos (p. ej. primero sin carga y luego con mochila), crea una sesión por tramo.

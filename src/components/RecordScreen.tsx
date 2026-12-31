@@ -96,7 +96,7 @@ export function RecordScreen({ onSaved, initialMode = 'voice' }: { onSaved: () =
     try {
       if (source === 'camera') {
         const p = await ImagePicker.requestCameraPermissionsAsync();
-        if (!p.granted) return Alert.alert('Permiso de cámara', 'Activa la cámara para Treadmill Urbis en los ajustes del móvil.');
+        if (!p.granted) return Alert.alert('Permiso de cámara', 'Activa la cámara para LOTReadmill en los ajustes del móvil.');
       }
       const opts: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1 };
       const r = source === 'camera' ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);

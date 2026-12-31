@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Treadmill Urbis",
+    "name": "LOTReadmill",
     "slug": "treadmill-urbis",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -38,15 +38,15 @@
       [
         "expo-notifications",
         {
-          "color": "#C6FF3D",
+          "color": "#C4501F",
           "icon": "./assets/notification-icon.png"
         }
       ],
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Treadmill Urbis usa el micrófono para que dictes tus sesiones.",
-          "speechRecognitionPermission": "Treadmill Urbis usa el reconocimiento de voz para entender tus sesiones.",
+          "microphonePermission": "LOTReadmill usa el micrófono para que dictes tus sesiones.",
+          "speechRecognitionPermission": "LOTReadmill usa el reconocimiento de voz para entender tus sesiones.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox"
           ]
@@ -55,8 +55,8 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Treadmill Urbis usa la cámara para leer la pantalla de la cinta.",
-          "photosPermission": "Treadmill Urbis abre tus fotos para leer los datos de la cinta."
+          "cameraPermission": "LOTReadmill usa la cámara para leer la pantalla de la cinta.",
+          "photosPermission": "LOTReadmill abre tus fotos para leer los datos de la cinta."
         }
       ],
       [
@@ -65,8 +65,8 @@
           "widgets": [
             {
               "name": "Treadmill",
-              "label": "Treadmill Urbis",
-              "description": "Km de hoy y de la semana, y botones para añadir una sesión",
+              "label": "LOTReadmill",
+              "description": "Tu próxima parada, km de hoy y de la semana, y botones para añadir una sesión",
               "minWidth": "250dp",
               "minHeight": "140dp",
               "targetCellWidth": 4,

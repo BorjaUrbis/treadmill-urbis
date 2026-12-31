@@ -1,6 +1,6 @@
-# Treadmill Urbis
+# LOTReadmill
 
-App Android para registrar por voz las sesiones en la cinta de andar y ver estadísticas.
+App Android que convierte los km de la cinta en el camino de Hobbiton al Orodruin (2.863 km), con mapa, próxima parada y estadísticas.
 
 ## Instalar / actualizar
 
@@ -20,6 +20,12 @@ Instálalo (la primera vez Android pedirá permitir instalar apps de esta fuente
 - Notificaciones locales: aviso a la hora elegida si un día entre semana no hay sesión, y resumen el domingo.
 - Exportación a Excel (Registro, Resumen semanal, Ajustes).
 - Datos guardados en el propio móvil.
+
+## El camino
+
+- Paradas y distancias en `src/lib/journey.ts`: millas acumuladas de las tablas de caminantes basadas en el atlas de K. W. Fonstad. Son aproximadas.
+- El mapa (`src/components/map/`) es un dibujo propio generado por código. No copia ningún mapa publicado. La longitud dibujada de la senda es proporcional a los km.
+- Los textos de las paradas son propios.
 
 ## Google Sheets
 

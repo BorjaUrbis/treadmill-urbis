@@ -32,6 +32,10 @@ export type Settings = {
   userName: string;
   sheetsUrl: string;
   theme: 'system' | 'light' | 'dark';
+  /** El camino cuenta los km desde esta fecha ('' = desde la primera sesión) */
+  journeyStart: string;
+  /** Último punto del camino que ya has visto en pantalla; null hasta abrirlo por primera vez */
+  journeySeenKm: number | null;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -47,6 +51,8 @@ export const DEFAULT_SETTINGS: Settings = {
   userName: 'Borja',
   sheetsUrl: '',
   theme: 'system',
+  journeyStart: '',
+  journeySeenKm: null,
 };
 
 export type SessionDraft = Omit<Session, 'id' | 'createdAt' | 'updatedAt' | 'syncedAt'>;

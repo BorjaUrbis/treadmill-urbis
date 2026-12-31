@@ -4,6 +4,7 @@ import { addDays, dayOfWeek, fromISODate, todayISO, weekStart } from './dates';
 import { fmt, streak, totals, weekSessions } from './calc';
 import { Session, Settings } from './types';
 import { dailyMessage } from './daily';
+import { cheer, journey } from './journey';
 
 const CHANNEL = 'recordatorios';
 const DAYS_AHEAD = 30;
@@ -23,7 +24,7 @@ export async function setupNotifications(): Promise<boolean> {
       name: 'Recordatorios de caminar',
       importance: Notifications.AndroidImportance.HIGH,
       vibrationPattern: [0, 200, 120, 200],
-      lightColor: '#C6FF3D',
+      lightColor: '#C4501F',
     });
   }
   const cur = await Notifications.getPermissionsAsync();
@@ -40,7 +41,7 @@ const NUDGES: ((km: string, goal: string, st: number) => [string, string])[] = [
       ? ['¡Que se te rompe la racha! 🔥', `Llevas ${st} días seguidos. No lo tires hoy, sube a la cinta.`]
       : ['Hoy no has caminado 🚶‍♂️', 'Ponte un podcast y tira 3 km. Te lo vas a agradecer.'],
   (km) => ['La cinta no se camina sola 😏', `Hoy nada todavía. Semana: ${km} km. Dale.`],
-  (km, goal) => ['Recordatorio Treadmill Urbis', `Sin sesión hoy. Llevas ${km} de ${goal} km esta semana.`],
+  (km, goal) => ['Recordatorio LOTReadmill', `Sin sesión hoy. Llevas ${km} de ${goal} km esta semana.`],
 ];
 
 /**
@@ -58,6 +59,8 @@ export async function rescheduleReminders(sessions: Session[], settings: Setting
   const st = streak(sessions);
   const km = fmt(wk.km);
   const goal = fmt(settings.weeklyGoalKm, 0);
+  const j = journey(sessions, settings, today);
+  const trip = cheer(j);
 
   if (settings.remindersEnabled) {
     for (let i = 0; i < DAYS_AHEAD; i++) {
@@ -76,6 +79,8 @@ export async function rescheduleReminders(sessions: Session[], settings: Setting
       const msg = dailyMessage(dayKm > 0 ? 'partial' : 'none', goalDay - dayKm, goalDay);
       title = `${msg.title} ${msg.emoji}`;
       if (dayKm > 0) body = msg.sub;
+      // Y dónde te has quedado en el camino
+      if (!j.done) body = `${body} ${trip.title.replace(/[!¡]/g, '')}. ${trip.sub}`;
       await Notifications.scheduleNotificationAsync({
         content: { title, body, data: { kind: 'reminder', date: iso } },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: CHANNEL },
@@ -103,7 +108,7 @@ export async function rescheduleReminders(sessions: Session[], settings: Setting
 
 export async function sendTestNotification() {
   await Notifications.scheduleNotificationAsync({
-    content: { title: 'Ey, ¿qué onda? 👀', body: 'Así te llegarán los avisos de Treadmill Urbis.' },
+    content: { title: 'Ey, ¿qué onda? 👀', body: 'Así te llegarán los avisos de LOTReadmill.' },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 3, channelId: CHANNEL },
   });
 }

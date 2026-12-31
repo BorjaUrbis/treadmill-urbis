@@ -31,42 +31,42 @@ type Palette = {
 };
 
 const LIGHT: Palette = {
-  bg: '#F6F6F4',
-  bg2: '#FFFFFF',
-  card: '#FFFFFF',
-  cardHi: '#F1F1EE',
-  line: '#E6E5E1',
-  text: '#1A1A1C',
-  sub: '#6B6B72',
-  dim: '#A3A3A8',
-  lime: '#12A36B',
-  cyan: '#5B7083',
+  bg: '#F5EFE2',
+  bg2: '#FBF7EE',
+  card: '#FCF9F2',
+  cardHi: '#EDE5D3',
+  line: '#E0D6C1',
+  text: '#2B2319',
+  sub: '#6F6350',
+  dim: '#9A8E79',
+  lime: '#A8441A',
+  cyan: '#5F7F80',
   pink: '#C2708A',
-  orange: '#C8852D',
+  orange: '#A97A22',
   violet: '#7A72B8',
-  danger: '#D64545',
+  danger: '#B3362B',
   onAccent: '#FFFFFF',
-  accentSoft: '#12A36B1A',
+  accentSoft: '#A8441A1A',
   overlay: '#0008',
 };
 
 const DARK: Palette = {
-  bg: '#0E0E10',
-  bg2: '#151518',
-  card: '#17171A',
-  cardHi: '#1E1E22',
-  line: '#26262B',
-  text: '#F4F4F5',
-  sub: '#A1A1AA',
-  dim: '#6B6B74',
-  lime: '#3DD598',
-  cyan: '#8A9BAD',
+  bg: '#14110D',
+  bg2: '#1A1612',
+  card: '#1F1A15',
+  cardHi: '#2A241D',
+  line: '#352D24',
+  text: '#F2E9D8',
+  sub: '#B3A58D',
+  dim: '#82765F',
+  lime: '#E8814A',
+  cyan: '#7FA0A2',
   pink: '#D58BA3',
-  orange: '#D9A15A',
+  orange: '#D9A95A',
   violet: '#9C95D4',
-  danger: '#F06A6A',
-  onAccent: '#08130E',
-  accentSoft: '#3DD5981F',
+  danger: '#EC7163',
+  onAccent: '#1E0E05',
+  accentSoft: '#E8814A22',
   overlay: '#000B',
 };
 
@@ -76,6 +76,8 @@ export const C: Palette = { ...DARK };
 /** Antes era un degradado; ahora es color plano (mismo color dos veces) */
 export const GRAD: [string, string] = [DARK.lime, DARK.lime];
 export const R = 20;
+/** Letra con remates del sistema, para títulos y para el mapa */
+export const SERIF = 'serif';
 
 let version = 0;
 let current: ThemeMode = 'dark';

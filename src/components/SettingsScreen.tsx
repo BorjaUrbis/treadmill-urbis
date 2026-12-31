@@ -9,6 +9,8 @@ import { exportExcel } from '../lib/exportExcel';
 import { sendTestNotification, setupNotifications } from '../lib/notifications';
 import { Button, Card, Field, H1, Label, Segmented } from './ui';
 import { C, themed } from './theme';
+import { journeyKm, kmTxt } from '../lib/journey';
+import { shortDate, todayISO } from '../lib/dates';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -47,6 +49,22 @@ export function SettingsScreen() {
       </Card>
 
       <Card>
+        <Label>El camino</Label>
+        <Text style={s.p}>
+          {settings.journeyStart ? `Cuentan los km desde el ${shortDate(settings.journeyStart)}` : 'Cuentan todos los km que has apuntado'}: llevas {kmTxt(journeyKm(sessions, settings))} km desde Hobbiton.
+        </Text>
+        <Button
+          title={settings.journeyStart ? 'Contar todos mis km' : 'Salir hoy de Hobbiton'}
+          variant="ghost"
+          onPress={() => {
+            const start = settings.journeyStart ? '' : todayISO();
+            updateSettings({ journeyStart: start, journeySeenKm: journeyKm(sessions, { ...settings, journeyStart: start }) });
+          }}
+        />
+        <Text style={s.note}>Tus sesiones no se borran. Solo cambia dónde estás en el mapa, y puedes volver atrás.</Text>
+      </Card>
+
+      <Card>
         <Label>Tú</Label>
         <View style={s.row}>
           <Field label="Nombre" value={name} onChangeText={setName} onBlur={() => updateSettings({ userName: name.trim() || 'Borja' })} />
@@ -81,7 +99,7 @@ export function SettingsScreen() {
           style={{ marginTop: 12 }}
           onPress={async () => {
             const ok = await setupNotifications();
-            if (!ok) Alert.alert('Sin permiso', 'Activa las notificaciones de Treadmill Urbis en los ajustes de Android.');
+            if (!ok) Alert.alert('Sin permiso', 'Activa las notificaciones de LOTReadmill en los ajustes de Android.');
             else await sendTestNotification();
           }}
         />
@@ -178,7 +196,7 @@ export function SettingsScreen() {
       </Card>
 
       <Text style={[s.note, { textAlign: 'center' }]}>
-        Treadmill Urbis v{Constants.expoConfig?.version} ({String(Constants.expoConfig?.android?.versionCode ?? '')})
+        LOTReadmill v{Constants.expoConfig?.version} ({String(Constants.expoConfig?.android?.versionCode ?? '')})
       </Text>
     </ScrollView>
   );

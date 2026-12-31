@@ -3,15 +3,17 @@ import { ActivityIndicator, Animated, Modal, Pressable, StyleSheet, Text, View }
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Camera, ChartColumn, ChevronRight, House, Mic, PenLine, Plus, Settings, Table2 } from 'lucide-react-native';
+import { Camera, ChartColumn, ChevronRight, House, Map as MapIcon, Mic, PenLine, Plus, Settings } from 'lucide-react-native';
 import { useStore } from '../lib/store';
 import { Dashboard } from '../components/Dashboard';
 import { Mode, RecordScreen } from '../components/RecordScreen';
-import { DataScreen } from '../components/DataScreen';
+import { MapScreen } from '../components/MapScreen';
+import { ProgressScreen } from '../components/ProgressScreen';
+import { Arrival } from '../components/Arrival';
 import { SettingsScreen } from '../components/SettingsScreen';
 import { C, themed } from '../components/theme';
 
-type Tab = 'home' | 'stats' | 'record' | 'data' | 'settings';
+type Tab = 'home' | 'map' | 'record' | 'stats' | 'settings';
 
 // Se conserva la pestaña al cambiar de tema (la app se vuelve a montar)
 let lastTab: Tab = 'home';
@@ -78,25 +80,27 @@ export default function Home() {
   return (
     <SafeAreaView style={s.fill} edges={['top']}>
       <View style={s.fill}>
-        {tab === 'home' && <Dashboard section="home" onRecord={() => setMenu(true)} onOpenSettings={() => setTab('settings')} />}
-        {tab === 'stats' && <Dashboard section="stats" onRecord={() => setMenu(true)} onOpenSettings={() => setTab('settings')} />}
+        {tab === 'home' && <Dashboard onOpenMap={() => setTab('map')} onRecord={() => setMenu(true)} onOpenSettings={() => setTab('settings')} />}
+        {tab === 'map' && <MapScreen />}
+        {tab === 'stats' && <ProgressScreen onOpenSettings={() => setTab('settings')} />}
         {tab === 'record' && <RecordScreen key={recordKey} initialMode={recordMode} onSaved={() => setTab('home')} />}
-        {tab === 'data' && <DataScreen onOpenSettings={() => setTab('settings')} />}
         {tab === 'settings' && <SettingsScreen />}
       </View>
 
       <View style={[s.bar, { paddingBottom: barBottom }]}>
         <TabBtn Icon={House} label="Inicio" active={tab === 'home'} onPress={() => setTab('home')} />
-        <TabBtn Icon={ChartColumn} label="Progreso" active={tab === 'stats'} onPress={() => setTab('stats')} />
+        <TabBtn Icon={MapIcon} label="Mapa" active={tab === 'map'} onPress={() => setTab('map')} />
         <View style={s.center}>
           {fab(() => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
             setMenu(true);
           })}
         </View>
-        <TabBtn Icon={Table2} label="Datos" active={tab === 'data'} onPress={() => setTab('data')} />
+        <TabBtn Icon={ChartColumn} label="Progreso" active={tab === 'stats'} onPress={() => setTab('stats')} />
         <TabBtn Icon={Settings} label="Ajustes" active={tab === 'settings'} onPress={() => setTab('settings')} />
       </View>
+
+      <Arrival onOpenMap={() => setTab('map')} />
 
       <Modal visible={menu} transparent animationType="fade" onRequestClose={() => setMenu(false)} statusBarTranslucent>
         <Pressable style={s.backdrop} onPress={() => setMenu(false)}>

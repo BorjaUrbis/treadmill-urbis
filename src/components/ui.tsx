@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
 import Svg, { Circle, Rect, Text as SvgText } from 'react-native-svg';
-import { C, R, themed } from './theme';
+import { C, R, SERIF, themed } from './theme';
 
 export function Card({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
   return <View style={[s.card, style]}>{children}</View>;
@@ -157,7 +157,7 @@ const s = themed(() =>
   StyleSheet.create({
     card: { backgroundColor: C.card, borderRadius: R, padding: 18, borderWidth: 1, borderColor: C.line },
     label: { color: C.sub, fontSize: 13, fontWeight: '600', marginBottom: 12 },
-    h1: { color: C.text, fontSize: 28, fontWeight: '700', letterSpacing: -0.6 },
+    h1: { color: C.text, fontSize: 28, fontWeight: '700', fontFamily: SERIF },
     btn: { height: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, flexDirection: 'row', gap: 8 },
     ghost: { borderWidth: 1, borderColor: C.line, backgroundColor: C.card },
     btnText: { fontSize: 15, fontWeight: '600' },

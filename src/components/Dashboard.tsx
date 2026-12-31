@@ -19,10 +19,13 @@ import {
   weekSessions,
 } from '../lib/calc';
 import { dailyStatus } from '../lib/daily';
-import { Button, Card, Chip, H1, Label, Ring, Segmented, StatTile } from './ui';
+import { Button, Card, Chip, Label, Ring, Segmented, StatTile } from './ui';
 import { Heatmap, MiniLine, PaceLine, SplitBar, TapBars } from './charts';
 import { SyncBadge } from './SyncBadge';
-import { C, themed } from './theme';
+import { C, SERIF, themed } from './theme';
+import { cheer, journey, kmTxt, TOTAL_KM } from '../lib/journey';
+import { JourneyMap } from './map/JourneyMap';
+import { etaText } from './MapScreen';
 
 const PERIODS: [Period, string][] = [
   ['week', 'Semana'],
@@ -32,13 +35,9 @@ const PERIODS: [Period, string][] = [
 ];
 const PREV_LABEL: Record<Period, string> = { week: 'semana pasada', month: 'mes pasado', '3m': '3 meses anteriores', year: 'año pasado' };
 
-type Props = { section: 'home' | 'stats'; onRecord: () => void; onOpenSettings: () => void };
+type Props = { onRecord: () => void; onOpenSettings: () => void; onOpenMap: () => void };
 
-export function Dashboard({ section, onRecord, onOpenSettings }: Props) {
-  return section === 'home' ? <HomeSection onRecord={onRecord} onOpenSettings={onOpenSettings} /> : <StatsSection />;
-}
-
-function HomeSection({ onRecord, onOpenSettings }: { onRecord: () => void; onOpenSettings: () => void }) {
+export function Dashboard({ onRecord, onOpenSettings, onOpenMap }: Props) {
   const { sessions, settings, updateSettings } = useStore();
   const { width } = useWindowDimensions();
   const [goalOpen, setGoalOpen] = useState(false);
@@ -50,6 +49,9 @@ function HomeSection({ onRecord, onOpenSettings }: { onRecord: () => void; onOpe
   const wk = totals(weekSessions(sessions, today), settings);
   const st = streak(sessions);
   const day = dailyStatus(sessions, settings, today);
+  const j = journey(sessions, settings, today);
+  const say = cheer(j);
+  const eta = j.done ? null : etaText(j, j.next.km);
   const remaining = Math.max(0, goal - wk.km);
   const daysLeft = 7 - dayOfWeek(today);
   const hour = new Date().getHours();
@@ -74,6 +76,26 @@ function HomeSection({ onRecord, onOpenSettings }: { onRecord: () => void; onOpe
           </View>
         ) : null}
       </View>
+
+      <Pressable accessibilityRole="button" accessibilityLabel="Abrir el mapa" onPress={onOpenMap} style={({ pressed }) => [s.trip, pressed && { opacity: 0.9 }]}>
+        <JourneyMap still width={width - 42} height={210} km={j.km} nextId={j.done ? null : j.next.id} zoom={1.15} />
+        <View style={s.tripBody}>
+          <Text style={s.tripTitle}>{say.title}</Text>
+          <Text style={s.tripSub}>{say.sub}{eta && j.toNext > 10 ? ` A tu ritmo, llegas el ${eta}.` : ''}</Text>
+          <View style={s.tripBar}>
+            <View style={[s.tripOn, { width: `${j.done ? 100 : Math.max(2, j.legProgress * 100)}%` }]} />
+          </View>
+          <View style={s.rowBetween}>
+            <Text style={s.tripEnd}>{j.done ? 'Hobbiton' : j.last.name}</Text>
+            <Text style={s.tripEnd}>{j.next.name}</Text>
+          </View>
+          <View style={s.miniStats}>
+            <Mini label="Andados" value={`${kmTxt(j.km)} km`} />
+            <Mini label="Hasta el fuego" value={`${kmTxt(TOTAL_KM - j.km)} km`} />
+            <Mini label="Del camino" value={`${fmt(j.pct)} %`} />
+          </View>
+        </View>
+      </Pressable>
 
       <Pressable onPress={day.state === 'done' ? undefined : onRecord}>
         <Card style={s.dayCard}>
@@ -177,7 +199,7 @@ function HomeSection({ onRecord, onOpenSettings }: { onRecord: () => void; onOpe
   );
 }
 
-function StatsSection() {
+export function StatsSection() {
   const { sessions, settings } = useStore();
   const { width } = useWindowDimensions();
   const [period, setPeriod] = useState<Period>('week');
@@ -196,7 +218,6 @@ function StatsSection() {
 
   return (
     <ScrollView contentContainerStyle={s.wrap} showsVerticalScrollIndicator={false}>
-      <H1>Progreso</H1>
       <Segmented value={period} options={PERIODS} onChange={setPeriod} />
 
       <View style={s.grid}>
@@ -288,7 +309,14 @@ const s = themed(() =>
   StyleSheet.create({
     wrap: { padding: 20, gap: 14, paddingBottom: 40 },
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 2 },
-    hello: { color: C.text, fontSize: 24, fontWeight: '700', letterSpacing: -0.4 },
+    hello: { color: C.text, fontSize: 24, fontWeight: '700', fontFamily: SERIF },
+    trip: { backgroundColor: C.card, borderRadius: 20, borderWidth: 1, borderColor: C.line, overflow: 'hidden' },
+    tripBody: { padding: 18, borderTopWidth: 1, borderTopColor: C.line },
+    tripTitle: { color: C.text, fontSize: 21, lineHeight: 27, fontWeight: '700', fontFamily: SERIF },
+    tripSub: { color: C.sub, fontSize: 14, lineHeight: 20, marginTop: 4 },
+    tripBar: { height: 8, borderRadius: 4, backgroundColor: C.cardHi, marginTop: 14, marginBottom: 6, overflow: 'hidden' },
+    tripOn: { height: 8, borderRadius: 4, backgroundColor: C.lime },
+    tripEnd: { color: C.sub, fontSize: 12 },
     date: { color: C.sub, fontSize: 13, marginBottom: 2, textTransform: 'capitalize' },
     streak: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: C.card, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7, borderWidth: 1, borderColor: C.line },
     streakNum: { color: C.text, fontSize: 15, fontWeight: '700' },
